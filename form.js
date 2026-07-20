@@ -45,11 +45,24 @@ http.createServer((req, resp) => {
             })
             req.on('end', () => {
                 let rawData = Buffer.concat(dataBody).toString();
-                let readableData = queryString.parse(rawData)
-                console.log(readableData);
+                let readableData = queryString.parse(rawData);
+                let dataString = "My name is " + readableData.name + " and my email id is " + readableData.email;
+                // if (!fs.existsSync('text')) {
+                //     fs.mkdirSync('text');
+                // }
+                // fs.writeFileSync('text/' + readableData.name + ".txt", dataString, 'utf8');
+                // console.log(readableData);
+                fs.writeFile("text/" + readableData.name + ".txt", dataString, 'utf-8', (err, data) => {
+                    if (err) {
+                        resp.end('internal server error');
+                        return false;
+                    } else {
+                        console.log("file is created")
+                    }
+                });
                 resp.writeHead(200, { 'content-type': 'text/html' });
-                resp.write('<h2>Form submitted</h2>')
-                resp.end()
+                resp.write('<h2>Form submitted</h2>');
+                resp.end();
             })
             return;
         }
@@ -57,4 +70,4 @@ http.createServer((req, resp) => {
         resp.write('<h2>page not found</h2>')
         resp.end()
     })
-}).listen(3600)
+}).listen(2300)
