@@ -4,7 +4,7 @@ const os = require('os')
 // console.log(os.platform())
 // console.log(os.hostname())
 // console.log(os.cpus())
-// console.log(process.cwd())
-const {log,warn} =require('console');
-log('hlleo')
-warn('new warn')
+console.log(process.cwd())
+// const {log,warn} =require('console');
+// log('hlleo')
+// warn('new warn')
